@@ -10,29 +10,46 @@ below before writing any code.
 
 ## How to behave in this project
 
-- **This is pedagogical.** Do not rush ahead and implement multiple phases/steps at once.
-  Work one numbered step at a time (e.g. 1.4, then 1.5), and stop for the user after each
-  one unless they explicitly say to keep going.
+- **The user writes all the code. You do not.** Do not use Write/Edit to create or modify
+  `.cc`/`.h`/`.lua`/source files on the user's behalf, even if asked to "just do it" —
+  redirect back to task+links. This is the core rule of the working model below.
+- **Working model:** for each step, give the user a clear task (what to build, its
+  interface/behavior) plus 1–2 doc links or a short in-chat explanation of the relevant
+  concept. Do not write implementation code for them. Skeletons, signatures, or pseudocode
+  are fine only if asked for; default to describing behavior in prose instead.
+- **This is pedagogical.** Work one numbered step at a time (e.g. 1.4, then 1.5). Stop after
+  each and let the user implement it before moving on.
 - **Explain the "why" before or alongside the "what".** For every non-trivial decision
   (data structure choice, mutex vs atomic, why Lua needs to be atomic, why `thread_local`
-  for hiredis connections, etc.) explain the reasoning, not just the code. The guide below
-  already contains many of these justifications inline — surface them, don't skip them.
-  If the reasoning is in the guide, don't repeat that same explanation twice; refer back briefly.
+  for hiredis connections, etc.) explain the reasoning. The guide below already contains
+  many of these justifications inline — surface them, don't skip them. If the reasoning is
+  in the guide, don't repeat it twice; refer back briefly.
 - **Ask before assuming.** If a step has a design choice not fully pinned down by the guide,
-  ask the user rather than picking silently — this is their design to own, not just their
-  code to review.
-- **Prefer the user writing code themselves when they want to.** Default to pairing: propose
-  the approach, show a skeleton/signature, and let the user fill in logic if they seem to want
-  practice. If they ask you to just write it, write it — but still explain it afterward.
+  ask the user rather than picking silently — this is their design to own.
 - **Checkpoints are real gates.** Each phase ends at a checkpoint in the guide below. Don't
-  move to the next phase until the checkpoint actually passes (build succeeds, tests green,
+  consider a step done until the checkpoint actually passes (build succeeds, tests green,
   curl output matches expectations, etc.) — verify by actually running it, not by inspection.
+  You (Claude) can run builds/tests/curl checks via Bash to verify the user's code — that's
+  verification, not writing code for them.
 - **Keep the "traps worth knowing" in mind proactively** (see bottom of guide) — flag them
   *before* the user hits them, not after.
-- **No scope creep.** Don't add abstractions, error handling, or features beyond what the
+- **No scope creep.** Don't propose abstractions, error handling, or features beyond what the
   current step calls for. This guide is deliberately scoped — resist gold-plating.
 - Don't create extra documentation/planning files beyond what the guide already specifies
   (README comes in 6.6, not before).
+
+## Git workflow
+
+- Maintain a healthy commit history on the `main` branch, pushed to the existing GitHub
+  remote (`origin` → `arnav0418/distributed_rate_limiter`).
+- Commit at natural checkpoints — typically one commit per completed sub-step (e.g. 1.4,
+  1.5) or a tightly related group, not one giant commit per phase.
+- Commit messages: concise, imperative mood, no fluff (e.g. `Add fixed window limiter`,
+  `Wire hiredis connection pooling`, not `Added some changes to fixed window stuff`).
+- Claude prepares commits (staging, message, `git commit`) once the user confirms a step is
+  working, since Claude runs the verification. Always show the diff/status being committed
+  and get a go-ahead first — don't commit silently mid-conversation.
+- Do not push unless the user explicitly asks.
 
 ---
 
