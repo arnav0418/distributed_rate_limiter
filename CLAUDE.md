@@ -44,8 +44,10 @@ below before writing any code.
   remote (`origin` → `arnav0418/distributed_rate_limiter`).
 - Commit at natural checkpoints — typically one commit per completed sub-step (e.g. 1.4,
   1.5) or a tightly related group, not one giant commit per phase.
-- Commit messages: concise, imperative mood, no fluff (e.g. `Add fixed window limiter`,
-  `Wire hiredis connection pooling`, not `Added some changes to fixed window stuff`).
+- Commit messages: concise, imperative mood, all lowercase, no fluff, and no internal
+  "Phase N" terminology (a new visitor to the repo won't have this guide) — describe what
+  changed in plain terms (e.g. `add fixed window limiter`, `wire hiredis connection pooling`,
+  not `Phase 3.4: fixed window lua script` or `Added some changes to fixed window stuff`).
 - Claude prepares commits (staging, message, `git commit`) once the user confirms a step is
   working, since Claude runs the verification. Always show the diff/status being committed
   and get a go-ahead first — don't commit silently mid-conversation.
