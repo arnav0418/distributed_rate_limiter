@@ -10,9 +10,12 @@ below before writing any code.
 
 ## How to behave in this project
 
-- **The user writes all the code. You do not.** Do not use Write/Edit to create or modify
-  `.cc`/`.h`/`.lua`/source files on the user's behalf, even if asked to "just do it" —
-  redirect back to task+links. This is the core rule of the working model below.
+- **The user writes the code by default.** Do not use Write/Edit to create or modify
+  `.cc`/`.h`/`.lua`/source files unprompted, or in response to vague prompts like "just do
+  it" — redirect back to task+links in those cases. This is the core rule of the working
+  model below. Exception: if the user explicitly asks you to implement/write/fix a specific
+  piece of code (e.g. "implement reset()", "write this function"), do it directly — don't
+  redirect. The default is "you write it, I review it"; explicit requests override that default.
 - **Working model:** for each step, give the user a clear task (what to build, its
   interface/behavior) plus 1–2 doc links or a short in-chat explanation of the relevant
   concept. Do not write implementation code for them. Skeletons, signatures, or pseudocode
