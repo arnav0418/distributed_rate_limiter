@@ -6,7 +6,7 @@ Decision FixedWindowLimiter::allow(std::string_view key) {
     std::chrono::steady_clock::time_point current = clk.now();
     std::chrono::steady_clock::duration elapsed = current.time_since_epoch();
 
-    KeyState &keystate = requests[std::string(key)];
+    FixedWindowKeyState &keystate = requests[std::string(key)];
 
     if(keystate.window_start + window <= current)
     {
